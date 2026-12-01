@@ -1,0 +1,24 @@
+=== 1. SENSOR CHAIN ===
+INA gain (ideal)            : 10.88
+ADC resolution              : 0.806 mV/LSB  ~ 0.030 C/LSB
+Bridge non-linearity (0-150): 6.86 % FS  (corrected by CVD linearisation)
+Max error BEFORE calibration: 3.25 C
+Max error AFTER  2-pt cal.  : 0.033 C
+Noise std raw / filtered    : 0.364 C / 0.017 C (26.4 dB reduction)
+
+=== 2. SYSTEM IDENTIFICATION (Smith two-point) ===
+Identified FOPDT: K = 1.499 C/%, tau = 119.9 s, theta = 14.1 s
+(true plant: K = 1.5, tau = 120 s, delay 8 s + 6 s sensor lag)
+
+=== 3. TUNING ===
+Ziegler-Nichols PID : Kp=6.78 %/C  Ti=28.3s  Td=7.1s
+SIMC PI (tc=theta)  : Kp=2.83 %/C  Ti=113.2s
+
+=== 4. CLOSED-LOOP PERFORMANCE ===
+controller                    step  rise[s]   OS[%]  settle[s]      IAE
+Ziegler-Nichols PID       25->100C     66.8     3.2      140.4     3921
+Ziegler-Nichols PID      100->120C     32.1    10.1      109.4      718
+Ziegler-Nichols PID    disturbance  max deviation 1.94 C
+SIMC PI                   25->100C    104.2     0.0      314.5     5034
+SIMC PI                  100->120C     42.2     0.3      245.1      860
+SIMC PI                disturbance  max deviation 3.87 C
