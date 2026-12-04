@@ -48,7 +48,7 @@ python rtd_pid_system.py
 ```
 Plots and `summary.txt` are written to `results/`.
 
-## CV bullet points
+## bullet points
 - Designed and simulated an end-to-end **Pt100 RTD temperature measurement chain** (Wheatstone bridge, instrumentation amplifier, 12-bit ADC). Applied Callendar–Van Dusen linearisation and two-point calibration, which reduced measurement error from 3.25 °C to 0.03 °C.
 - Implemented a **mains-synchronous digital filter** that rejected 50 Hz interference and cut measurement noise by 26 dB.
 - Identified a FOPDT process model from open-loop step-test data within 1 % of the true model. Tuned **PID controllers (Ziegler–Nichols and SIMC)** with anti-windup and compared overshoot, settling time, IAE and disturbance rejection.
